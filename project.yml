@@ -33,7 +33,10 @@ sections:
     exports:
       Moxon_OE1EBG_BackT:
         title: Back T kit
+      Moxon_OE1EBG_MastAdapter:
+        title: Mast adapter
     bodies:
       Feed001: {title: Feed point}
       Cover001: {title: Feed point cover}
       BackT: {title: Back T}
+      MastAdapter: {title: Mast adapter}
