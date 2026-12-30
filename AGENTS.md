@@ -26,7 +26,11 @@ There is no test suite; the notebook dry run is the check.
 
 ## CAD export config
 
-`.freecad_tools/config.yml` defines the exports (print plates); there is one, the Back T kit (`Moxon_OE1EBG_BackT`: Feed, Cover, BackT). The earlier corner kit was dropped. Each export lists bodies with position/rotation, the 3MF `output`, and `keep_stl` + `stl_output_dir`. STLs are named `<stl_output_dir>/<export>_<body label>.stl` (spaces become `_`, repeated bodies get `_2`, ...) after the body's real FreeCAD **label**, so list bodies by label (`Feed001`, `Cover001`), not by another name, or the website won't find the file; `project.yml` maps each label to a display name. freecad_tools writes a `bom:` and a drawing only for exports that also have a `techdraw:` section, which the Back T export has not (no PDF or BOM in releases for now).
+`.freecad_tools/config.yml` defines the exports (print plates): the Back T kit (`Moxon_OE1EBG_BackT`: Feed, Cover, BackT) and the mast adapter (`Moxon_OE1EBG_MastAdapter`). The earlier corner kit was dropped. Each export lists bodies with position/rotation, the 3MF `output`, and `keep_stl` + `stl_output_dir`. STLs are named `<stl_output_dir>/<export>_<body label>.stl` (spaces become `_`, repeated bodies get `_2`, ...) after the body's real FreeCAD **label**, so list bodies by label (`Feed001`, `Cover001`), not by another name, or the website won't find the file; `project.yml` maps each label to a display name. freecad_tools writes a `bom:` and a drawing only for exports that also have a `techdraw:` section, which the Back T export has not (no PDF or BOM in releases for now).
+
+## Shared parts
+
+`MastAdapter` comes from the submodule `shared/` ([shared_antenna_parts](https://github.com/oe1ebg/shared_antenna_parts)), which the quad uses too. The FreeCAD file holds it as a SubShapeBinder with a stored copy of the shape, so it opens and exports without the submodule. Change the part there, then update the submodule, run `just refresh-shared` and commit both. `just check-shared` finds an old copy, and so does CI. While the shared repository is private, CI cannot read it and only warns.
 
 ## Release bundle and the website contract
 

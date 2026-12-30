@@ -52,6 +52,7 @@ jobs:
               - '.freecad_tools/**'
               - '**/*.FCStd'
               - 'INSTRUCTIONS.md'
+              - 'shared'
             notebooks:
               - '.github/workflows/commit.yml'
               - 'notebooks/**'
@@ -69,6 +70,30 @@ jobs:
       gui_session: item
       dry_run: true
       artifact_glob: prints/** docs/**
+
+  # An antenna file keeps a copy of each shared part. The export would use an old copy without an
+  # error, so compare the copies with the submodule here.
+  shared-parts:
+    needs: changes
+    if: needs.changes.outputs.cad == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Load the shared parts
+        id: shared
+        run: |
+          if git submodule update --init shared; then
+            echo "loaded=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::Not checked: this workflow cannot read the repository in shared/ (is it private?)"
+          fi
+      - name: Compare the copies
+        if: steps.shared.outputs.loaded == 'true'
+        run: |
+          docker run --rm -v "$PWD:/project" -e FCSTD=/project/Moxon_OE1EBG.FCStd \
+            --entrypoint /opt/freecad/usr/bin/freecadcmd ghcr.io/ebirn/freecad_tools:freecad-latest \
+            /project/shared/scripts/check_shared_parts.py
 
   notebook-dry-run:
     needs: changes

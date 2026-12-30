@@ -3,6 +3,8 @@
 set shell := ["bash", "-cu"]
 freecad_tools_version := "v0.6.0"
 config := ".freecad_tools/config.yml"
+freecad := env("FREECAD_GUI_BINARY", "/Applications/FreeCAD.app/Contents/MacOS/FreeCAD")
+freecadcmd := env("FREECAD_CMD", "/Applications/FreeCAD.app/Contents/Resources/bin/freecadcmd")
 
 default:
     # list the available targets
@@ -24,6 +26,14 @@ export-all:
 # list all available exports defined in the config
 export-list:
     source .venv/bin/activate && freecad-export --config {{config}} --list-exports
+
+# check that the copies of the shared parts in Moxon_OE1EBG.FCStd match shared/
+check-shared:
+    FCSTD=Moxon_OE1EBG.FCStd "{{freecadcmd}}" shared/scripts/check_shared_parts.py
+
+# take the shared parts from shared/ into Moxon_OE1EBG.FCStd again (close the file in FreeCAD first)
+refresh-shared:
+    FCSTD=Moxon_OE1EBG.FCStd SHARED=update "{{freecad}}" shared/scripts/check_shared_parts.py
 
 # launch a notebook locally with JupyterLab
 notebook path="notebooks/moxon_tuning_protocol.ipynb":
