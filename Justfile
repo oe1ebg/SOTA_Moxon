@@ -27,13 +27,13 @@ export-all:
 export-list:
     source .venv/bin/activate && freecad-export --config {{config}} --list-exports
 
-# check that the copies of the shared parts in Moxon_OE1EBG.FCStd match shared/
+# check that the copies of the shared parts in Moxon_OE1EBG.FCStd match ../Mast_accessories
 check-shared:
-    FCSTD=Moxon_OE1EBG.FCStd "{{freecadcmd}}" shared/scripts/check_shared_parts.py
+    FCSTD=Moxon_OE1EBG.FCStd "{{freecadcmd}}" ../Mast_accessories/scripts/check_shared_parts.py
 
-# take the shared parts from shared/ into Moxon_OE1EBG.FCStd again (close the file in FreeCAD first)
+# take the shared parts from ../Mast_accessories into Moxon_OE1EBG.FCStd again (close the file in FreeCAD first)
 refresh-shared:
-    FCSTD=Moxon_OE1EBG.FCStd SHARED=update "{{freecad}}" shared/scripts/check_shared_parts.py
+    FCSTD=Moxon_OE1EBG.FCStd SHARED=update "{{freecad}}" ../Mast_accessories/scripts/check_shared_parts.py
 
 # launch a notebook locally with JupyterLab
 notebook path="notebooks/moxon_tuning_protocol.ipynb":
