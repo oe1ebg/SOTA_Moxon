@@ -87,6 +87,8 @@ jobs:
           path: Mast_accessories
       - name: Compare the copies
         run: |
+          # freecadcmd ends with 0 when the script does not exist
+          test -f Mast_accessories/scripts/check_shared_parts.py
           code=0
           docker run --rm -v "$PWD:/work" -w /work/project -e FCSTD=Moxon_OE1EBG.FCStd \
             --entrypoint /opt/freecad/usr/bin/freecadcmd ghcr.io/ebirn/freecad_tools:freecad-latest \
