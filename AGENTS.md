@@ -30,7 +30,7 @@ There is no test suite; the notebook dry run is the check.
 
 ## Shared parts
 
-`MastAdapter` comes from the submodule `shared/` ([shared_antenna_parts](https://github.com/oe1ebg/shared_antenna_parts)), which the quad uses too. The FreeCAD file holds it as a SubShapeBinder with a stored copy of the shape, so it opens and exports without the submodule. Change the part there, then update the submodule, run `just refresh-shared` and commit both. `just check-shared` finds an old copy, and so does CI. While the shared repository is private, CI cannot read it and only warns.
+`MastAdapter` comes from [Mast_accessories](https://github.com/oe1ebg/Mast_accessories), which the quad uses too. The FreeCAD file holds it as a SubShapeBinder with a stored copy of the shape, so it opens and exports without that repository. To change the part, clone it into the same folder as this one, under the name `Mast_accessories`. Change the part there, then run `just refresh-shared` and commit the FreeCAD file. `just check-shared` finds an old copy, and CI warns about it.
 
 ## Release bundle and the website contract
 

@@ -20,7 +20,7 @@ export:
     # Directory to store STL files (only used if keep_stl is true)
     stl_output_dir: prints/stl
 
-  # The shared part of shared/MastAdapter.FCStd, for masts of 8, 10, 15 and 20 mm
+  # The shared part of ../Mast_accessories/MastAdapter.FCStd, for masts of 8, 10, 15 and 20 mm
   - name: Moxon_OE1EBG_MastAdapter
     source: Moxon_OE1EBG.FCStd
     bodies:
